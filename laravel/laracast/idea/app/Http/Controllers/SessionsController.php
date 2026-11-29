@@ -22,7 +22,7 @@ class SessionsController extends Controller
         if (! Auth::attempt($attributes)) {
             return back()
                 ->withErrors(['password' => 'We were unable to authenticate using the provided credentials.'])
-                ->withInput();
+                ->withInput($request->only('email'));
         }
 
         $request->session()->regenerate();
@@ -30,10 +30,11 @@ class SessionsController extends Controller
         return redirect()->intended('/')->with('success', 'You are now logged in.');
     }
 
-    public function destroy()
+    public function destroy(Request $request)
     {
         Auth::logout();
 
+        $request->session()->regenerate();
         return redirect('/');
     }
 }
