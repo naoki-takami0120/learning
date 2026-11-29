@@ -9,11 +9,13 @@ use Illuminate\Validation\Rule;
 
 class RegisteredUserController extends Controller
 {
-    public function create() {
+    public function create()
+    {
         return view('auth.register');
     }
 
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
         $request->validate([
             'name' => ['required', 'string', 'min:3', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')],
@@ -27,6 +29,7 @@ class RegisteredUserController extends Controller
         ]);
 
         Auth::login($user);
+
         return redirect('/')->with('success', 'Registration complete!');
     }
 }
