@@ -7,6 +7,7 @@ namespace App\Http\Requests;
 use App\IdeaStatus;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\Rule;
 
 class StoreIdeaRequest extends FormRequest
@@ -17,6 +18,23 @@ class StoreIdeaRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    /**
+     * Treat an empty file input as no upload at all.
+     *
+     * PHP drops a file input submitted without a file, but the Pest browser
+     * test server (pest-plugin-browser v5.2) turns it into an empty upload,
+     * which then fails the `image` rule. Remove this once Pest handles it.
+     */
+    protected function prepareForValidation(): void
+    {
+        $image = $this->file('image');
+
+        if ($image instanceof UploadedFile && $image->getClientOriginalName() === '') {
+            $this->files->remove('image');
+            $this->convertedFiles = null;
+        }
     }
 
     /**
@@ -34,6 +52,7 @@ class StoreIdeaRequest extends FormRequest
             'links.*' => ['url', 'max:255'],
             'steps' => ['nullable', 'array'],
             'steps.*' => ['string', 'max:255'],
+            'image' => ['nullable', 'image', 'max:5120'],
         ];
     }
 }

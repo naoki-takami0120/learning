@@ -1,12 +1,14 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
+
 it('registers a user', function () {
     visit('/register')
         ->fill('name', 'Naoki Takami')
         ->fill('email', 'test@exmaple.com')
         ->fill('password', 'password123!')
         ->click('Create Account')
-        ->assertPathIs('/');
+        ->assertPathIs('/ideas');
 
     $this->assertAuthenticated();
 
