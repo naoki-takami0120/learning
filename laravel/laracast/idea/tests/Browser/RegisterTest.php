@@ -8,7 +8,7 @@ it('registers a user', function () {
         ->fill('email', 'test@exmaple.com')
         ->fill('password', 'password123!')
         ->click('Create Account')
-        ->assertPathIs('/ideas');
+        ->assertRoute('idea.index');
 
     $this->assertAuthenticated();
 
