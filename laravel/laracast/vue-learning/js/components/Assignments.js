@@ -21,8 +21,8 @@ export default {
     computed: {
         filters() {
             return {
-                inProgress: this.assignments.filter(a => a.complete),
-                completed: this.assignments.filter(a => !a.complete),
+                inProgress: this.assignments.filter(a => !a.complete),
+                completed: this.assignments.filter(a => a.complete),
             }
         }
     },
